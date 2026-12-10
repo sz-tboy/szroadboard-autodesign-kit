@@ -33,10 +33,6 @@ def app_dir():
 
 
 def resource_dir():
-    """内置资源目录（打包进 exe 的字体等）。
-    - 源码运行：等同于脚本目录
-    - 打包运行：PyInstaller 解压临时目录 sys._MEIPASS
-    """
     if IS_FROZEN:
         meipass = getattr(sys, "_MEIPASS", None)
         if meipass:
