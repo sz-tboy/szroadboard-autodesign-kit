@@ -5,7 +5,6 @@ a = Analysis(
     ['sjcx2.py'],
     pathex=[],
     binaries=[],
-    datas=[('fonts', 'fonts')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
