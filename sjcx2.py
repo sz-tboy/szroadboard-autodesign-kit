@@ -4,16 +4,7 @@
 - 分辨率: 4724 x 2835
 - 蓝底白字白图形，圆角矩形，外围白色粗边线
 - 中英文对照（相交道路信息1仅中文），英文固定在中下方，首字母大写其余小写
-- 中文字体: 黑体(SimHei)  英文字体: Arial
 
-【打包说明 / PyInstaller】
-- 单文件模式(--onefile)运行时，内置资源被解压到临时目录 sys._MEIPASS；
-  exe 同级目录则是另一条路径。二者都要能找到字体，见 resource_dir()/app_dir()。
-- 若要把字体一起打进 exe，把字体放进项目 fonts/ 目录，用：
-    pyinstaller -F -w --add-data "fonts;fonts" sjcx2.py   (Windows 用 ; 分隔)
-    pyinstaller -F -w --add-data "fonts:fonts" sjcx2.py   (macOS/Linux 用 : 分隔)
-  不打包字体也可以：程序会自动到 exe 同级目录及系统字体目录里找。
-"""
 import os
 import sys
 import traceback
@@ -32,10 +23,7 @@ IS_FROZEN = getattr(sys, "frozen", False)
 
 # -------------------- 路径解析：兼容源码运行 / PyInstaller 打包 --------------------
 def app_dir():
-    """exe(或脚本)所在目录。
-    - 源码运行：脚本所在目录
-    - 打包运行：exe 所在目录（用户放字体、保存文件的地方），**不是** _MEIPASS
-    """
+ 
     try:
         if IS_FROZEN:
             return os.path.dirname(os.path.abspath(sys.executable))
@@ -133,13 +121,13 @@ WHITE = (255, 255, 255)
 CORNER_R = 300              # 圆角半径
 BORDER_W = 45               # 外围白色粗边线宽度（已调整为原来的一半）
 
-# 字体查找目录：内置资源目录 + exe/脚本目录及其 fonts 子目录 + 系统字体目录。
+
 # 打包后前两项最关键；系统目录按平台追加，非本平台路径自动跳过。
 def _build_font_dirs():
     dirs = [
-        resource_dir(),                       # 内置资源（打包 = _MEIPASS，源码 = 脚本目录）
-        app_dir(),                            # exe/脚本同级目录（用户放字体）
-        os.path.join(app_dir(), "fonts"),     # exe/脚本下 fonts 子目录
+        resource_dir(),                       
+        app_dir(),                            
+        os.path.join(app_dir(), "fonts"),     
     ]
     if sys.platform.startswith("win"):
         dirs += [r"C:\Windows\Fonts"]
@@ -774,7 +762,7 @@ class App:
                "1.国家统一的指路标志字体为A型交通标志专用字体：\n"
                "《道路交通标志和标线 第2部分：道路交通标志》（GB 5768.2-2022）\n"
                "2.深圳市标准为《城市道路交通管理设施设置技术规程》（SJG 166-2024），为专有字体\n"
-               "3.本程序中文用黑体，英文用Arial字体替代\n"
+               "3.本程序中文用黑体，英文用Arial字体替代（由于字体文件有版权，本程序本体内不包含任何字体的ttf文件）\n"
                "4.仅供学习交流，禁止用于商业用途")
         ttk.Label(left, text=tip, foreground="red", font=("黑体", 22, "bold"), justify="left",
                   wraplength=800).pack(anchor="w", pady=(4, 0))
